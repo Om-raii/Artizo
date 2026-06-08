@@ -8,10 +8,10 @@ const path = require("path");
 
 const app = express();
 
-// Ensure uploads directory exists
-const uploadDir = path.join(__dirname, "uploads");
+// Ensure uploads directory exists at the Railway volume mount path
+const uploadDir = "/app/uploads";
 if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir);
+  fs.mkdirSync(uploadDir, { recursive: true });
 }
 
 // 🔥 VERY IMPORTANT
@@ -22,7 +22,7 @@ app.use(cors({
 }));
 
 app.use(express.json());
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static("/app/uploads"));
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/users", require("./routes/userRoutes"));
@@ -47,4 +47,8 @@ mongoose
     console.log(err);
   });
 
-app.listen(5000, () => console.log("Server running on port 5000"));
+// Health check endpoint for Railway deployment monitoring
+app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
