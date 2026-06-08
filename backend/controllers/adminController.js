@@ -1,4 +1,4 @@
-const User = require("../models/user");
+const User = require("../models/User");
 const Booking = require("../models/Booking");
 
 exports.getStats = async (req, res) => {

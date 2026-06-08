@@ -8,7 +8,7 @@ const path = require("path");
 // Multer Storage Configuration
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "uploads/");
+    cb(null, "/app/uploads");
   },
   filename: function (req, file, cb) {
     cb(null, `${req.user.id}-${Date.now()}${path.extname(file.originalname)}`);
