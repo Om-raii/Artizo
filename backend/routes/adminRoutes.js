@@ -1,6 +1,6 @@
 const router = require("express").Router();
 const { protect, authorize } = require("../middleware/authMiddleware");
-const User = require("../models/user");
+const User = require("../models/User");
 
 const { getStats, getAllUsers, toggleUserActivation, getPendingUsers, getDemoData } = require("../controllers/adminController");
 

@@ -1,0 +1,13 @@
+# Environment variables — never commit secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Upload storage (persisted via Railway volume)
+uploads/
+
+# Logs
+*.log
+npm-debug.log*
